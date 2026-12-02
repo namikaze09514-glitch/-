@@ -10,23 +10,18 @@
 <style>
 :root {
   --or: #e85d04;
-  --or-dark: #d00000;
-  --or-light: #fff0e6;
+  --or-dark: #c2410c;
+  --or-light: #fff7ed;
   --dk: #1a1a1a;
   --gr: #6b7280;
   --bg: #fafafa;
   --card: #ffffff;
-  --shadow: 0 4px 20px rgba(0,0,0,0.08);
-  --shadow-hover: 0 8px 30px rgba(232,93,4,0.15);
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 32px rgba(232,93,4,0.18);
   --radius: 20px;
-  --radius-sm: 14px;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   height: 100%;
@@ -63,52 +58,58 @@ section {
   position: relative;
 }
 
-/* Cover slide */
+/* ========== COVER ========== */
 section.cover {
-  background: linear-gradient(145deg, #e85d04 0%, #f48c06 50%, #ffba08 100%);
+  background: #1a1a1a;
   color: #fff;
   text-align: center;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
-section.cover::before {
-  content: "";
+.cover-bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.15) 0%, transparent 50%);
-  pointer-events: none;
+  background: url('https://images.unsplash.com/photo-1559314809-0d155014e29e?w=1600&q=80') center/cover no-repeat;
+  opacity: 0.55;
+  filter: brightness(0.7);
 }
 
-.big {
-  font-size: clamp(4rem, 12vw, 6.5rem);
-  line-height: 1;
-  margin-bottom: 0.3em;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
 }
 
-h1 {
-  font-size: clamp(2.2rem, 7vw, 4.2rem);
+.cover-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+.cover-content h1 {
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
   font-weight: 700;
-  margin: 0.15em 0;
-  letter-spacing: -0.02em;
+  margin: 0.2em 0;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
-.sub {
-  font-size: clamp(1.15rem, 3.2vw, 1.75rem);
+.cover-content .sub {
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
   font-weight: 400;
   opacity: 0.95;
-  margin-top: 0.4em;
+  margin-top: 0.3em;
 }
 
-.small {
+.cover-content .small {
   font-size: clamp(0.9rem, 2vw, 1.15rem);
-  opacity: 0.85;
-  margin-top: 2.5em;
+  opacity: 0.8;
+  margin-top: 2.8em;
   font-weight: 300;
 }
 
-/* Content slides */
+/* ========== CONTENT ========== */
 h2 {
   font-size: clamp(1.6rem, 4.5vw, 2.5rem);
   font-weight: 700;
@@ -125,20 +126,17 @@ h2::after {
   bottom: 0;
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, var(--or), #ffba08);
+  background: linear-gradient(90deg, var(--or), #fb923c);
   border-radius: 2px;
 }
 
 p, li {
-  font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+  font-size: clamp(1.05rem, 2.5vw, 1.4rem);
   line-height: 1.7;
   color: #374151;
 }
 
-ul {
-  list-style: none;
-  padding: 0;
-}
+ul { list-style: none; padding: 0; }
 
 ul li {
   position: relative;
@@ -157,7 +155,7 @@ ul li::before {
   border-radius: 50%;
 }
 
-/* Feature cards */
+/* ========== FEATURE CARDS with real photos ========== */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -167,86 +165,94 @@ ul li::before {
 .card {
   background: var(--card);
   border-radius: var(--radius);
-  padding: 28px 22px;
+  overflow: hidden;
   box-shadow: var(--shadow);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
   border: 1px solid rgba(0,0,0,0.04);
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
   box-shadow: var(--shadow-hover);
 }
 
-.card .e {
-  font-size: 2.8rem;
-  margin-bottom: 12px;
+.card-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
   display: block;
 }
 
-.card b {
+.card-body {
+  padding: 18px 16px 20px;
+}
+
+.card-body b {
   display: block;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: var(--dk);
 }
 
-.card span {
+.card-body span {
   color: var(--gr);
-  font-size: 0.98rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
-/* Steps */
+/* ========== STEPS ========== */
 .steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 24px;
+  gap: 20px;
   text-align: center;
 }
 
 .steps > div {
   background: var(--card);
   border-radius: var(--radius);
-  padding: 28px 16px;
+  padding: 26px 14px;
   box-shadow: var(--shadow);
   transition: transform 0.25s ease;
 }
 
-.steps > div:hover {
-  transform: translateY(-4px);
-}
+.steps > div:hover { transform: translateY(-5px); }
 
 .n {
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--or), #f48c06);
+  background: linear-gradient(135deg, var(--or), #f97316);
   color: #fff;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 14px;
-  box-shadow: 0 4px 12px rgba(232, 93, 4, 0.35);
+  margin: 0 auto 12px;
+  box-shadow: 0 4px 14px rgba(232, 93, 4, 0.35);
 }
 
 .steps > div {
-  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-size: clamp(0.95rem, 2.1vw, 1.15rem);
   font-weight: 500;
   color: #374151;
 }
 
-/* Center slide */
+/* ========== CENTER ========== */
 .center {
   text-align: center;
   align-items: center;
 }
 
-.center .big {
-  margin: 0.4em 0;
+.center-img {
+  width: min(280px, 70vw);
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin: 1.2em 0;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
 }
 
 a {
@@ -262,18 +268,16 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Navigation */
+/* ========== NAV ========== */
 nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 0; right: 0; bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
   padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, rgba(250,250,250,0.95) 60%, transparent);
+  background: linear-gradient(to top, rgba(250,250,250,0.97) 55%, transparent);
   pointer-events: none;
   z-index: 100;
 }
@@ -300,9 +304,7 @@ nav button:hover {
   transform: scale(1.08);
 }
 
-nav button:active {
-  transform: scale(0.95);
-}
+nav button:active { transform: scale(0.95); }
 
 #cnt {
   pointer-events: auto;
@@ -316,44 +318,32 @@ nav button:active {
   border: 1px solid rgba(0,0,0,0.06);
 }
 
-/* Smooth scrollbar hide */
-.deck::-webkit-scrollbar {
-  display: none;
-}
-.deck {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.deck::-webkit-scrollbar { display: none; }
+.deck { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Mobile tweaks */
 @media (max-width: 600px) {
-  .cards {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .card {
-    padding: 20px 16px;
-  }
-  .card .e {
-    font-size: 2.2rem;
-  }
-  .steps {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
+  .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card-img { height: 110px; }
+  .card-body { padding: 14px 12px 16px; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 12px; }
 }
 </style>
 </head>
 <body>
 <main class="deck" id="deck">
 
+<!-- 1. COVER -->
 <section class="cover">
-  <div class="big">🥱</div>
-  <h1>อิ่มสุข เดลิเวอรี่</h1>
-  <p class="sub">เว็บแอปพลิเคชันสั่งอาหารออนไลน์</p>
-  <p class="small">จัดทำโดย: ชื่อ-นามสกุล | ชั้น/รายวิชา | เสนอ: ครู...</p>
+  <div class="cover-bg"></div>
+  <div class="cover-overlay"></div>
+  <div class="cover-content">
+    <h1>อิ่มสุข เดลิเวอรี่</h1>
+    <p class="sub">เว็บแอปพลิเคชันสั่งอาหารออนไลน์</p>
+    <p class="small">จัดทำโดย: ชื่อ-นามสกุล | ชั้น/รายวิชา | เสนอ: ครู...</p>
+  </div>
 </section>
 
+<!-- 2. ที่มา -->
 <section>
   <h2>ที่มาและเป้าหมาย</h2>
   <ul>
@@ -364,54 +354,53 @@ nav button:active {
   </ul>
 </section>
 
+<!-- 3. FEATURES with real food photos -->
 <section>
   <h2>ฟีเจอร์หลัก</h2>
   <div class="cards">
     <div class="card">
-      <div class="e">🔍</div>
-      <b>ค้นหา</b>
-      <span>ค้นหาร้านหรือเมนูได้</span>
+      <img class="card-img" src="https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600&q=80" alt="ผัดไทย" loading="lazy">
+      <div class="card-body">
+        <b>ค้นหา</b>
+        <span>ค้นหาร้านหรือเมนูได้</span>
+      </div>
     </div>
     <div class="card">
-      <div class="e">🗂️</div>
-      <b>กรองหมวดหมู่</b>
-      <span>อาหารไทย ญี่ปุ่น เครื่องดื่ม ฯลฯ</span>
+      <img class="card-img" src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="แกงเขียว" loading="lazy">
+      <div class="card-body">
+        <b>กรองหมวดหมู่</b>
+        <span>อาหารไทย ญี่ปุ่น เครื่องดื่ม</span>
+      </div>
     </div>
     <div class="card">
-      <div class="e">🍽️</div>
-      <b>ดูเมนูร้าน</b>
-      <span>เลือกเมนูและราคา</span>
+      <img class="card-img" src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=80" alt="ไก่ย่าง" loading="lazy">
+      <div class="card-body">
+        <b>ดูเมนูร้าน</b>
+        <span>เลือกเมนูและราคา</span>
+      </div>
     </div>
     <div class="card">
-      <div class="e">🛒</div>
-      <b>ตะกร้า</b>
-      <span>เพิ่ม/ลดจำนวน คำนวณยอดรวม</span>
+      <img class="card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="อาหาร" loading="lazy">
+      <div class="card-body">
+        <b>ตะกร้า</b>
+        <span>เพิ่ม/ลดจำนวน คำนวณยอดรวม</span>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- 4. STEPS -->
 <section>
   <h2>ขั้นตอนการใช้งาน</h2>
   <div class="steps">
-    <div>
-      <div class="n">1</div>
-      เลือกหมวด/ค้นหา
-    </div>
-    <div>
-      <div class="n">2</div>
-      เข้าร้านและเลือกเมนู
-    </div>
-    <div>
-      <div class="n">3</div>
-      เปิดตะกร้า ปรับจำนวน
-    </div>
-    <div>
-      <div class="n">4</div>
-      กดสั่งอาหาร
-    </div>
+    <div><div class="n">1</div>เลือกหมวด/ค้นหา</div>
+    <div><div class="n">2</div>เข้าร้านและเลือกเมนู</div>
+    <div><div class="n">3</div>เปิดตะกร้า ปรับจำนวน</div>
+    <div><div class="n">4</div>กดสั่งอาหาร</div>
   </div>
 </section>
 
+<!-- 5. TECH -->
 <section>
   <h2>เทคโนโลยีที่ใช้</h2>
   <ul>
@@ -422,6 +411,7 @@ nav button:active {
   </ul>
 </section>
 
+<!-- 6. FUTURE -->
 <section>
   <h2>แผนพัฒนาต่อ</h2>
   <ul>
@@ -432,12 +422,13 @@ nav button:active {
   </ul>
 </section>
 
+<!-- 7. DEMO -->
 <section class="center">
   <h2>สาธิตการใช้งาน</h2>
-  <div class="big">🥱</div>
-  <p style="margin: 1em 0 0.5em; font-size: clamp(1.1rem, 2.5vw, 1.4rem);">เปิดเดโมได้ที่</p>
+  <img class="center-img" src="https://images.unsplash.com/photo-1559314809-0d155014e29e?w=800&q=80" alt="อาหารไทย" loading="lazy">
+  <p style="margin: 0.8em 0 0.4em; font-size: clamp(1.1rem, 2.5vw, 1.35rem);">เปิดเดโมได้ที่</p>
   <p><a href="https://claude.ai/artifact/9kdGFw4u1kJcQdk5CARTEn" target="_blank" rel="noopener">https://claude.ai/artifact/9kdGFw4u1kJcQdk5CARTEn</a></p>
-  <p style="margin-top: 2em; font-size: 1.2rem; color: var(--gr);">ขอบคุณครับ/ค่ะ</p>
+  <p style="margin-top: 2em; font-size: 1.15rem; color: var(--gr);">ขอบคุณครับ/ค่ะ</p>
 </section>
 
 </main>
