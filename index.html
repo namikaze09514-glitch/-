@@ -4,51 +4,475 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>อิ่มสุข เดลิเวอรี่ – สไลด์นำเสนอ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--or:#e8590c;--dk:#2b2b2b;--lt:#fff4ec;--gr:#6b6b6b}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:"Noto Sans Thai",Tahoma,system-ui,sans-serif;color:var(--dk);overflow:hidden}
-.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-section{flex:none;width:100vw;height:100%;scroll-snap-align:start;padding:clamp(20px,5vw,64px);padding-top:calc(clamp(20px,5vw,64px) + env(safe-area-inset-top,0px));padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;overflow-y:auto;background:#fff}
-section.cover{background:var(--or);color:#fff}
-h1{font-size:clamp(2rem,6vw,4rem);margin:.2em 0}
-h2{font-size:clamp(1.5rem,4vw,2.4rem);color:var(--or);margin:0 0 .8em;border-bottom:4px solid var(--or);padding-bottom:.3em}
-.big{font-size:clamp(3rem,9vw,5rem)}
-p,li{font-size:clamp(1rem,2.4vw,1.5rem);line-height:1.6}
-ul{padding-left:1.2em;margin:0}li{margin-bottom:.5em}
-.sub{font-size:clamp(1.1rem,3vw,1.7rem);margin:0}
-.small{font-size:clamp(.85rem,1.8vw,1.1rem);opacity:.9;margin-top:2em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:var(--lt);border-radius:16px;padding:18px}
-.card .e{font-size:2.4rem}.card b{display:block;font-size:1.3rem}.card span{color:var(--gr)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center}
-.n{width:60px;height:60px;border-radius:50%;background:var(--or);color:#fff;font-size:1.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
-.center{text-align:center}
-a{color:var(--or);font-weight:700;word-break:break-all}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
-nav button{pointer-events:auto;border:0;background:var(--dk);color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer}
-#cnt{pointer-events:auto;background:rgba(255,255,255,.9);color:var(--dk);padding:6px 14px;border-radius:20px;font-size:.95rem}
+:root {
+  --or: #e85d04;
+  --or-dark: #d00000;
+  --or-light: #fff0e6;
+  --dk: #1a1a1a;
+  --gr: #6b7280;
+  --bg: #fafafa;
+  --card: #ffffff;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 30px rgba(232,93,4,0.15);
+  --radius: 20px;
+  --radius-sm: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  color: var(--dk);
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+section {
+  flex: none;
+  width: 100vw;
+  height: 100%;
+  scroll-snap-align: start;
+  padding: clamp(24px, 5vw, 72px);
+  padding-top: calc(clamp(24px, 5vw, 72px) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  background: var(--bg);
+  position: relative;
+}
+
+/* Cover slide */
+section.cover {
+  background: linear-gradient(145deg, #e85d04 0%, #f48c06 50%, #ffba08 100%);
+  color: #fff;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+section.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.big {
+  font-size: clamp(4rem, 12vw, 6.5rem);
+  line-height: 1;
+  margin-bottom: 0.3em;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  font-weight: 700;
+  margin: 0.15em 0;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  font-size: clamp(1.15rem, 3.2vw, 1.75rem);
+  font-weight: 400;
+  opacity: 0.95;
+  margin-top: 0.4em;
+}
+
+.small {
+  font-size: clamp(0.9rem, 2vw, 1.15rem);
+  opacity: 0.85;
+  margin-top: 2.5em;
+  font-weight: 300;
+}
+
+/* Content slides */
+h2 {
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--or);
+  margin: 0 0 1.2em;
+  position: relative;
+  padding-bottom: 0.4em;
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--or), #ffba08);
+  border-radius: 2px;
+}
+
+p, li {
+  font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+  line-height: 1.7;
+  color: #374151;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  position: relative;
+  padding-left: 1.6em;
+  margin-bottom: 0.9em;
+}
+
+ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--or);
+  border-radius: 50%;
+}
+
+/* Feature cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card .e {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.card b {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--dk);
+}
+
+.card span {
+  color: var(--gr);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.steps > div {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.steps > div:hover {
+  transform: translateY(-4px);
+}
+
+.n {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--or), #f48c06);
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 4px 12px rgba(232, 93, 4, 0.35);
+}
+
+.steps > div {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-weight: 500;
+  color: #374151;
+}
+
+/* Center slide */
+.center {
+  text-align: center;
+  align-items: center;
+}
+
+.center .big {
+  margin: 0.4em 0;
+}
+
+a {
+  color: var(--or);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--or-dark);
+  text-decoration: underline;
+}
+
+/* Navigation */
+nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, rgba(250,250,250,0.95) 60%, transparent);
+  pointer-events: none;
+  z-index: 100;
+}
+
+nav button {
+  pointer-events: auto;
+  border: none;
+  background: var(--dk);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  transition: transform 0.2s, background 0.2s;
+}
+
+nav button:hover {
+  background: var(--or);
+  transform: scale(1.08);
+}
+
+nav button:active {
+  transform: scale(0.95);
+}
+
+#cnt {
+  pointer-events: auto;
+  background: #fff;
+  color: var(--dk);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Smooth scrollbar hide */
+.deck::-webkit-scrollbar {
+  display: none;
+}
+.deck {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile tweaks */
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .card {
+    padding: 20px 16px;
+  }
+  .card .e {
+    font-size: 2.2rem;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
 </style>
 </head>
 <body>
 <main class="deck" id="deck">
-<section class="cover"><div class="big">🍱</div><h1>อิ่มสุข เดลิเวอรี่</h1><p class="sub">เว็บแอปพลิเคชันสั่งอาหารออนไลน์</p><p class="small">จัดทำโดย: ชื่อ-นามสกุล | ชั้น/รายวิชา | เสนอ: ครู...</p></section>
-<section><h2>ที่มาและเป้าหมาย</h2><ul><li>คนยุคนี้สั่งอาหารผ่านแอปเป็นประจำ จึงอยากเข้าใจว่าแอปสั่งอาหารทำงานอย่างไร</li><li>สร้างต้นแบบเว็บแอปสั่งอาหารที่ใช้งานได้จริงบนมือถือและคอมพิวเตอร์</li><li>ฝึกออกแบบหน้าจอ (UI) และลำดับการใช้งาน (UX)</li><li>เป็นโปรเจกต์ตัวอย่างเพื่อการศึกษา ข้อมูลร้านและราคาเป็นข้อมูลสมมติ</li></ul></section>
-<section><h2>ฟีเจอร์หลัก</h2><div class="cards"><div class="card"><div class="e">🔎</div><b>ค้นหา</b><span>ค้นหาร้านหรือเมนูได้</span></div><div class="card"><div class="e">🗂️</div><b>กรองหมวดหมู่</b><span>อาหารไทย ญี่ปุ่น เครื่องดื่ม ฯลฯ</span></div><div class="card"><div class="e">🍽️</div><b>ดูเมนูร้าน</b><span>เลือกเมนูและราคา</span></div><div class="card"><div class="e">🛒</div><b>ตะกร้า</b><span>เพิ่ม/ลดจำนวน คำนวณยอดรวม</span></div></div></section>
-<section><h2>ขั้นตอนการใช้งาน</h2><div class="steps"><div><div class="n">1</div>เลือกหมวด/ค้นหา</div><div><div class="n">2</div>เข้าร้านและเลือกเมนู</div><div><div class="n">3</div>เปิดตะกร้า ปรับจำนวน</div><div><div class="n">4</div>กดสั่งอาหาร</div></div></section>
-<section><h2>เทคโนโลยีที่ใช้</h2><ul><li>HTML – โครงสร้างหน้าเว็บ</li><li>CSS – ตกแต่ง รองรับมือถือและโหมดมืด</li><li>JavaScript – ระบบค้นหา กรอง ตะกร้า และคำนวณราคา</li><li>ข้อมูลร้านและเมนูเก็บเป็นอาร์เรย์ในโค้ด (ยังไม่มีฐานข้อมูลจริง)</li></ul></section>
-<section><h2>แผนพัฒนาต่อ</h2><ul><li>ระบบสมัครสมาชิก/เข้าสู่ระบบ</li><li>บันทึกที่อยู่จัดส่งและติดตามออเดอร์</li><li>โค้ดส่วนลดและระบบชำระเงิน</li><li>เชื่อมฐานข้อมูลร้านอาหารจริง</li></ul></section>
-<section class="center"><h2>สาธิตการใช้งาน</h2><div class="big">🍱</div><p>เปิดเดโมได้ที่</p><p><a href="https://claude.ai/artifact/9kdGFw4u1kJcQdk5CARTEn" target="_blank" rel="noopener">https://claude.ai/artifact/9kdGFw4u1kJcQdk5CARTEn</a></p><p>ขอบคุณครับ/ค่ะ</p></section>
+
+<section class="cover">
+  <div class="big">🥱</div>
+  <h1>อิ่มสุข เดลิเวอรี่</h1>
+  <p class="sub">เว็บแอปพลิเคชันสั่งอาหารออนไลน์</p>
+  <p class="small">จัดทำโดย: ชื่อ-นามสกุล | ชั้น/รายวิชา | เสนอ: ครู...</p>
+</section>
+
+<section>
+  <h2>ที่มาและเป้าหมาย</h2>
+  <ul>
+    <li>คนยุคนี้สั่งอาหารผ่านแอปเป็นประจำ จึงอยากเข้าใจว่าแอปสั่งอาหารทำงานอย่างไร</li>
+    <li>สร้างต้นแบบเว็บแอปสั่งอาหารที่ใช้งานได้จริงบนมือถือและคอมพิวเตอร์</li>
+    <li>ฝึกออกแบบหน้าจอ (UI) และลำดับการใช้งาน (UX)</li>
+    <li>เป็นโปรเจกต์ตัวอย่างเพื่อการศึกษา ข้อมูลร้านและราคาเป็นข้อมูลสมมติ</li>
+  </ul>
+</section>
+
+<section>
+  <h2>ฟีเจอร์หลัก</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="e">🔍</div>
+      <b>ค้นหา</b>
+      <span>ค้นหาร้านหรือเมนูได้</span>
+    </div>
+    <div class="card">
+      <div class="e">🗂️</div>
+      <b>กรองหมวดหมู่</b>
+      <span>อาหารไทย ญี่ปุ่น เครื่องดื่ม ฯลฯ</span>
+    </div>
+    <div class="card">
+      <div class="e">🍽️</div>
+      <b>ดูเมนูร้าน</b>
+      <span>เลือกเมนูและราคา</span>
+    </div>
+    <div class="card">
+      <div class="e">🛒</div>
+      <b>ตะกร้า</b>
+      <span>เพิ่ม/ลดจำนวน คำนวณยอดรวม</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>ขั้นตอนการใช้งาน</h2>
+  <div class="steps">
+    <div>
+      <div class="n">1</div>
+      เลือกหมวด/ค้นหา
+    </div>
+    <div>
+      <div class="n">2</div>
+      เข้าร้านและเลือกเมนู
+    </div>
+    <div>
+      <div class="n">3</div>
+      เปิดตะกร้า ปรับจำนวน
+    </div>
+    <div>
+      <div class="n">4</div>
+      กดสั่งอาหาร
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>เทคโนโลยีที่ใช้</h2>
+  <ul>
+    <li>HTML – โครงสร้างหน้าเว็บ</li>
+    <li>CSS – ตกแต่ง รองรับมือถือและโหมดมืด</li>
+    <li>JavaScript – ระบบค้นหา กรอง ตะกร้า และคำนวณราคา</li>
+    <li>ข้อมูลร้านและเมนูเก็บเป็นอาร์เรย์ในโค้ด (ยังไม่มีฐานข้อมูลจริง)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>แผนพัฒนาต่อ</h2>
+  <ul>
+    <li>ระบบสมัครสมาชิก/เข้าสู่ระบบ</li>
+    <li>บันทึกที่อยู่จัดส่งและติดตามออเดอร์</li>
+    <li>โค้ดส่วนลดและระบบชำระเงิน</li>
+    <li>เชื่อมฐานข้อมูลร้านอาหารจริง</li>
+  </ul>
+</section>
+
+<section class="center">
+  <h2>สาธิตการใช้งาน</h2>
+  <div class="big">🥱</div>
+  <p style="margin: 1em 0 0.5em; font-size: clamp(1.1rem, 2.5vw, 1.4rem);">เปิดเดโมได้ที่</p>
+  <p><a href="https://claude.ai/artifact/9kdGFw4u1kJcQdk5CARTEn" target="_blank" rel="noopener">https://claude.ai/artifact/9kdGFw4u1kJcQdk5CARTEn</a></p>
+  <p style="margin-top: 2em; font-size: 1.2rem; color: var(--gr);">ขอบคุณครับ/ค่ะ</p>
+</section>
+
 </main>
-<nav><button id="prev" aria-label="ก่อนหน้า">‹</button><span id="cnt">1 / 7</span><button id="next" aria-label="ถัดไป">›</button></nav>
+
+<nav>
+  <button id="prev" aria-label="ก่อนหน้า">‹</button>
+  <span id="cnt">1 / 7</span>
+  <button id="next" aria-label="ถัดไป">›</button>
+</nav>
+
 <script>
-const d=document.getElementById("deck"),n=d.children.length,c=document.getElementById("cnt");
-const cur=()=>Math.round(d.scrollLeft/d.clientWidth);
-const go=i=>d.scrollTo({left:Math.max(0,Math.min(n-1,i))*d.clientWidth,behavior:"smooth"});
-d.addEventListener("scroll",()=>{c.textContent=(cur()+1)+" / "+n});
-document.getElementById("prev").onclick=()=>go(cur()-1);
-document.getElementById("next").onclick=()=>go(cur()+1);
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(cur()+1)}if(e.key==="ArrowLeft")go(cur()-1)});
+const d = document.getElementById("deck"),
+      n = d.children.length,
+      c = document.getElementById("cnt");
+
+const cur = () => Math.round(d.scrollLeft / d.clientWidth);
+const go = i => d.scrollTo({
+  left: Math.max(0, Math.min(n - 1, i)) * d.clientWidth,
+  behavior: "smooth"
+});
+
+d.addEventListener("scroll", () => {
+  c.textContent = (cur() + 1) + " / " + n;
+});
+
+document.getElementById("prev").onclick = () => go(cur() - 1);
+document.getElementById("next").onclick = () => go(cur() + 1);
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === " ") {
+    e.preventDefault();
+    go(cur() + 1);
+  }
+  if (e.key === "ArrowLeft") go(cur() - 1);
+});
 </script>
 </body>
 </html>
